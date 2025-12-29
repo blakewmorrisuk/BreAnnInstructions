@@ -2,213 +2,488 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typewriter Effect - Laundry Instructions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pourover Log</title>
   <style>
-    body {
-      font-family: 'Courier New', monospace;
-      background-color: #f5f5f5;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-    }
-    .typewriter-container {
-      max-width: 600px;
-      background-color: white;
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      position: relative;
-    }
-    .line {
+    :root {
+      color-scheme: light;
       font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 16px;
-      min-height: 1.6em;
-      color: #444;
+      --bg: #f6f2ee;
+      --card: #ffffff;
+      --text: #2c241f;
+      --muted: #6f635c;
+      --accent: #c8834a;
+      --accent-dark: #a46b3e;
+      --border: #e5d9cf;
+      --shadow: 0 10px 24px rgba(36, 26, 18, 0.12);
+      --radius: 20px;
     }
-    #line0 {
-      white-space: nowrap;
-      overflow: hidden;
-      font-weight: bold;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    #line10, #line11 {
-      text-align: right;
-      margin-right: 100px;
+
+    body {
+      font-family: "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
     }
-    .cursor {
-      position: absolute;
-      display: inline-block;
-      width: 10px;
-      height: 20px;
-      background-color: #333;
-      animation: blink 1s infinite;
+
+    .app {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 24px 18px 32px;
     }
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .controls {
-      margin-top: 30px;
+
+    header {
       display: flex;
-      justify-content: center;
-      gap: 15px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
+
+    header h1 {
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .chip {
+      background: #fff1e6;
+      color: var(--accent-dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(229, 217, 207, 0.6);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #fff7f0;
+      padding: 12px;
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .stat p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat strong {
+      font-size: 1.2rem;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+    }
+
     button {
-      padding: 8px 16px;
-      font-family: 'Courier New', monospace;
-      background-color: #333;
-      color: white;
+      flex: 1;
       border: none;
-      border-radius: 4px;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.3s;
+      font-size: 0.95rem;
     }
-    button:hover {
-      background-color: #555;
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #f1e7de;
+      color: var(--text);
+    }
+
+    .log-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .log-item {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      background: #fff;
+      display: grid;
+      gap: 8px;
+    }
+
+    .log-item header {
+      margin: 0;
+    }
+
+    .log-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      background: #f7efe8;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 12px 0 4px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 360px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="typewriter-container">
-    <div id="text-container">
-      <div class="line" id="line0"></div>
-      <div class="line" id="line1"></div>
-      <div class="line" id="line2"></div>
-      <div class="line" id="line3"></div>
-      <div class="line" id="line4"></div>
-      <div class="line" id="line5"></div>
-      <div class="line" id="line6"></div>
-      <div class="line" id="line7"></div>
-      <div class="line" id="line8"></div>
-      <div class="line" id="line9"></div>
-      <div class="line" id="line10"></div>
-      <div class="line" id="line11"></div>
-    </div>
-    <div class="cursor" id="cursor"></div>
-    <div class="controls">
-      <button id="play-btn">Play</button>
-      <button id="restart-btn">Restart</button>
-    </div>
-  </div>
+  <main class="app">
+    <header>
+      <div>
+        <h1>Pourover Log</h1>
+        <p class="footer">Track every pour, ratio, and flavor note.</p>
+      </div>
+      <div class="chip" id="brew-date">Today</div>
+    </header>
+
+    <section class="card">
+      <p class="section-title">This week</p>
+      <div class="stats">
+        <div class="stat">
+          <p>Brews</p>
+          <strong id="stat-count">0</strong>
+        </div>
+        <div class="stat">
+          <p>Avg. ratio</p>
+          <strong id="stat-ratio">1:0</strong>
+        </div>
+        <div class="stat">
+          <p>Avg. rating</p>
+          <strong id="stat-rating">0.0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="section-title">Log a new brew</p>
+      <form id="brew-form">
+        <div>
+          <label for="bean">Beans & roast</label>
+          <input id="bean" name="bean" placeholder="Ethiopia Guji · light roast" required />
+        </div>
+        <div class="row">
+          <div>
+            <label for="method">Brew method</label>
+            <select id="method" name="method">
+              <option value="V60">V60</option>
+              <option value="Chemex">Chemex</option>
+              <option value="Kalita">Kalita Wave</option>
+              <option value="Origami">Origami</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="grind">Grind size</label>
+            <select id="grind" name="grind">
+              <option>Medium-fine</option>
+              <option>Medium</option>
+              <option>Medium-coarse</option>
+              <option>Coarse</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="coffee">Coffee (g)</label>
+            <input id="coffee" name="coffee" type="number" min="10" max="40" value="18" required />
+          </div>
+          <div>
+            <label for="water">Water (g)</label>
+            <input id="water" name="water" type="number" min="150" max="700" value="300" required />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="temp">Water temp</label>
+            <select id="temp" name="temp">
+              <option>198°F</option>
+              <option>200°F</option>
+              <option>203°F</option>
+              <option>205°F</option>
+            </select>
+          </div>
+          <div>
+            <label for="time">Brew time</label>
+            <input id="time" name="time" placeholder="3:00" required />
+          </div>
+        </div>
+        <div>
+          <label for="notes">Tasting notes</label>
+          <textarea id="notes" name="notes" placeholder="Citrus, jasmine, silky body"></textarea>
+        </div>
+        <div class="row">
+          <div>
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating">
+              <option>5</option>
+              <option>4.5</option>
+              <option>4</option>
+              <option>3.5</option>
+              <option>3</option>
+              <option>2.5</option>
+              <option>2</option>
+            </select>
+          </div>
+          <div>
+            <label for="bloom">Bloom time</label>
+            <input id="bloom" name="bloom" placeholder="30s" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Save brew</button>
+          <button class="secondary" type="button" id="quick-fill">Use 1:16 preset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <p class="section-title">Recent brews</p>
+      <div class="log-list" id="log-list"></div>
+      <p class="empty" id="empty-state">No brews yet. Log your first pourover!</p>
+    </section>
+
+    <p class="footer">Data stays on this device. Add to home screen for a full-screen app feel.</p>
+  </main>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const lines = [
-        "Instructions for washing button downs",
-        "Step 1: Pull all existing laundry out of dryer. Most of it will need to be rewashed.",
-        "Step 2: Place all button downs in washer.",
-        "Step 3: Wash button downs",
-        "Step 4: Once wash cycle has completed, remove all button downs from washer and place into dryer.",
-        "Step 5: Place new dryer sheet into dryer and turn on.",
-        "Before shirts are completely dry, but nearly dry, take out and hang up on coat hanger.",
-        "For purposes of today's exercise, you may treat the khakis in the bathroom hamper as a 'button down.'",
-        "I have class at 3:00.",
-        "If you can have this done before 2:00PM, it would be deeply appreciated.",
-        "With Love,",
-        "Blake."
-      ];
-      
-      const lineElements = [];
-      for (let i = 0; i < 12; i++) {
-        lineElements.push(document.getElementById(`line${i}`));
+    const form = document.getElementById('brew-form');
+    const logList = document.getElementById('log-list');
+    const emptyState = document.getElementById('empty-state');
+    const quickFill = document.getElementById('quick-fill');
+    const statCount = document.getElementById('stat-count');
+    const statRatio = document.getElementById('stat-ratio');
+    const statRating = document.getElementById('stat-rating');
+    const brewDate = document.getElementById('brew-date');
+
+    const storageKey = 'pourover_logs';
+
+    const toRatio = (coffee, water) => {
+      if (!coffee || !water) {
+        return '1:0';
       }
-      
-      const cursor = document.getElementById('cursor');
-      const playBtn = document.getElementById('play-btn');
-      const restartBtn = document.getElementById('restart-btn');
-      
-      let currentLine = 0;
-      let currentChar = 0;
-      let isTyping = false;
-      let typingInterval;
-      
-      function updateCursorPosition() {
-        if (currentLine >= lines.length) {
-          cursor.style.display = 'none';
-          return;
-        }
-        
-        const lineElement = lineElements[currentLine];
-        const containerRect = document.querySelector('.typewriter-container').getBoundingClientRect();
-        const lineRect = lineElement.getBoundingClientRect();
-        
-        const topPosition = lineRect.top - containerRect.top;
-        cursor.style.top = `${topPosition}px`;
-        
-        // Calculate approximate position based on number of characters
-        const charWidth = 9.6; // Approximate width of a character in Courier New
-        const currentText = lineElement.textContent || '';
-        const leftPosition = lineRect.left - containerRect.left + (currentText.length * charWidth);
-        cursor.style.left = `${leftPosition}px`;
+      const ratio = Math.round((water / coffee) * 10) / 10;
+      return `1:${ratio}`;
+    };
+
+    const readLogs = () => {
+      const raw = localStorage.getItem(storageKey);
+      if (!raw) {
+        return [];
       }
-      
-      function typeWriter() {
-        if (currentLine >= lines.length) {
-          stopTyping();
-          return;
-        }
-        
-        if (currentChar < lines[currentLine].length) {
-          lineElements[currentLine].textContent += lines[currentLine].charAt(currentChar);
-          currentChar++;
-          updateCursorPosition();
-        } else {
-          currentChar = 0;
-          currentLine++;
-          
-          if (currentLine < lines.length) {
-            clearInterval(typingInterval);
-            setTimeout(() => {
-              updateCursorPosition();
-              typingInterval = setInterval(typeWriter, 50);
-            }, 500);
-          } else {
-            stopTyping();
-          }
-        }
+      try {
+        return JSON.parse(raw);
+      } catch (error) {
+        return [];
       }
-      
-      function startTyping() {
-        if (!isTyping) {
-          isTyping = true;
-          playBtn.textContent = 'Pause';
-          typingInterval = setInterval(typeWriter, 50);
-        } else {
-          stopTyping();
-        }
+    };
+
+    const saveLogs = (logs) => {
+      localStorage.setItem(storageKey, JSON.stringify(logs));
+    };
+
+    const updateStats = (logs) => {
+      statCount.textContent = logs.length;
+      if (!logs.length) {
+        statRatio.textContent = '1:0';
+        statRating.textContent = '0.0';
+        return;
       }
-      
-      function stopTyping() {
-        clearInterval(typingInterval);
-        isTyping = false;
-        playBtn.textContent = 'Play';
-      }
-      
-      function resetTypewriter() {
-        stopTyping();
-        currentLine = 0;
-        currentChar = 0;
-        for (let i = 0; i < lineElements.length; i++) {
-          lineElements[i].textContent = '';
-        }
-        cursor.style.display = 'inline-block';
-        updateCursorPosition();
-      }
-      
-      // Initialize cursor position
-      updateCursorPosition();
-      
-      // Event listeners
-      playBtn.addEventListener('click', startTyping);
-      restartBtn.addEventListener('click', resetTypewriter);
-      
-      // Auto start after a short delay
-      setTimeout(startTyping, 1000);
+      const avgRatio = logs.reduce((sum, log) => sum + log.ratioValue, 0) / logs.length;
+      const avgRating = logs.reduce((sum, log) => sum + log.ratingValue, 0) / logs.length;
+      statRatio.textContent = `1:${avgRatio.toFixed(1)}`;
+      statRating.textContent = avgRating.toFixed(1);
+    };
+
+    const renderLogs = () => {
+      const logs = readLogs();
+      logList.innerHTML = '';
+      emptyState.style.display = logs.length ? 'none' : 'block';
+      updateStats(logs);
+
+      logs.slice(0, 5).forEach((log) => {
+        const item = document.createElement('article');
+        item.className = 'log-item';
+
+        const header = document.createElement('header');
+        header.innerHTML = `<strong>${log.bean}</strong> · ${log.method}`;
+        item.appendChild(header);
+
+        const meta = document.createElement('div');
+        meta.className = 'log-meta';
+        meta.innerHTML = `
+          <span class="pill">${log.coffee}g / ${log.water}g</span>
+          <span class="pill">Ratio ${log.ratio}</span>
+          <span class="pill">${log.time}</span>
+          <span class="pill">${log.rating} ★</span>
+        `;
+        item.appendChild(meta);
+
+        const notes = document.createElement('p');
+        notes.textContent = log.notes || 'No tasting notes added.';
+        item.appendChild(notes);
+
+        const footer = document.createElement('div');
+        footer.className = 'log-meta';
+        footer.innerHTML = `
+          <span>${log.grind} grind · ${log.temp}</span>
+          <span>${log.date}</span>
+        `;
+        item.appendChild(footer);
+
+        logList.appendChild(item);
+      });
+    };
+
+    const setTodayChip = () => {
+      const now = new Date();
+      brewDate.textContent = now.toLocaleDateString(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric'
+      });
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const coffee = Number(formData.get('coffee'));
+      const water = Number(formData.get('water'));
+      const ratio = toRatio(coffee, water);
+      const ratioValue = water / coffee;
+      const ratingValue = Number(formData.get('rating'));
+
+      const newLog = {
+        id: crypto.randomUUID(),
+        bean: formData.get('bean'),
+        method: formData.get('method'),
+        grind: formData.get('grind'),
+        coffee,
+        water,
+        temp: formData.get('temp'),
+        time: formData.get('time'),
+        notes: formData.get('notes'),
+        rating: formData.get('rating'),
+        bloom: formData.get('bloom'),
+        ratio,
+        ratioValue,
+        ratingValue,
+        date: new Date().toLocaleTimeString(undefined, {
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      };
+
+      const logs = [newLog, ...readLogs()].slice(0, 20);
+      saveLogs(logs);
+      form.reset();
+      document.getElementById('coffee').value = 18;
+      document.getElementById('water').value = 300;
+      renderLogs();
     });
+
+    quickFill.addEventListener('click', () => {
+      document.getElementById('coffee').value = 20;
+      document.getElementById('water').value = 320;
+      document.getElementById('time').value = '3:00';
+      document.getElementById('bloom').value = '30s';
+      document.getElementById('notes').value = 'Bright acidity, honey, peach.';
+    });
+
+    setTodayChip();
+    renderLogs();
   </script>
 </body>
 </html>
